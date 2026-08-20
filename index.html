@@ -228,6 +228,123 @@
     .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .footer-links{display:flex;gap:20px}.footer-links a:hover{color:#aaa}
 
+
+    /* CONTACT FORM — native New Form Lab style */
+    #contact{background:var(--bg)}
+    #contact .section-head{margin-bottom:48px}
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:start;
+    }
+    .contact-intro{padding-top:2px}
+    .contact-intro h3{
+      font-family:"Inter Tight";
+      font-size:clamp(42px,5.2vw,78px);
+      font-weight:500;
+      line-height:.94;
+      letter-spacing:-.055em;
+      margin:0 0 26px;
+      max-width:650px;
+    }
+    .contact-intro p{
+      color:var(--muted);
+      line-height:1.75;
+      font-size:14px;
+      max-width:470px;
+      margin:0;
+    }
+    .contact-details{
+      margin-top:52px;
+      display:grid;
+      gap:22px;
+      max-width:470px;
+    }
+    .contact-detail{
+      border-top:1px solid var(--line);
+      padding-top:12px;
+    }
+    .contact-detail span{
+      display:block;
+      font-size:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:#777;
+      margin-bottom:8px;
+    }
+    .contact-detail a{
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+    }
+    .contact-detail a:hover{text-decoration:underline}
+
+    .contact-form{
+      color:var(--text);
+      background:transparent;
+      border:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    .contact-form h3{
+      font-family:"Inter Tight";
+      font-size:18px;
+      font-weight:500;
+      letter-spacing:-.01em;
+      margin:0 0 28px;
+    }
+    .contact-fields{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0 22px;
+    }
+    .contact-form label{
+      display:block;
+      font-size:10px;
+      letter-spacing:.17em;
+      text-transform:uppercase;
+      color:#777;
+      margin:0;
+      padding-bottom:9px;
+    }
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      box-sizing:border-box;
+      display:block;
+      border:0;
+      border-bottom:1px solid #353535;
+      border-radius:0;
+      background:transparent;
+      color:var(--text);
+      padding:12px 0 13px;
+      font:14px/1.45 Inter,Arial,sans-serif;
+      outline:none;
+      transition:border-color .15s;
+    }
+    .contact-form input{height:47px}
+    .contact-form textarea{
+      min-height:145px;
+      resize:vertical;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder{color:#686868}
+    .contact-form input:focus,
+    .contact-form textarea:focus{border-bottom-color:#aaa}
+    .contact-form .full{grid-column:1/-1;margin-top:24px}
+    .contact-form .btn{
+      margin-top:28px;
+      cursor:pointer;
+    }
+    .contact-note{
+      font-size:10px;
+      line-height:1.55;
+      color:#666;
+      margin-top:13px;
+      max-width:430px;
+    }
+
     /* MOBILE */
     @media(max-width:900px){
       .nav-links,.nav-actions>.btn{display:none}
@@ -243,6 +360,8 @@
       .hero-tag{margin-top:45px}
       .services,.products{grid-template-columns:1fr 1fr}
       .section-head{grid-template-columns:1fr;gap:10px}
+
+      .contact-grid{grid-template-columns:1fr}
     }
     @media(max-width:600px){
       .wrap{width:min(var(--max),calc(100% - 32px))}
@@ -256,6 +375,12 @@
       .product-visual{height:290px}
       .upload-box{min-height:330px}
       .cta{padding:95px 0}
+
+      .contact-intro,.contact-form{padding:28px 22px}
+      .contact-fields{grid-template-columns:1fr;gap:16px}
+      .contact-form .full{grid-column:auto}
+      .contact-fields{grid-template-columns:1fr;gap:0}
+      .contact-form .full{grid-column:auto;margin-top:24px}
       .footer-inner{align-items:flex-start;flex-direction:column}
       .footer-links{flex-wrap:wrap}
     }
@@ -568,12 +693,67 @@
       </div>
     </section>
 
-    <section class="cta" id="contact">
+    <section id="contact">
       <div class="wrap">
-        <div class="kicker">07 / Start something</div>
-        <h2>You think it.<br>We print it.</h2>
-        <p>Have an idea, a broken part or a product you want to prototype? Tell us what you're trying to make.</p>
-        <a class="btn dark" href="#quote">Start a project</a>
+        <div class="section-head">
+          <div class="kicker">07 / Contact</div>
+          <div>
+            <h2>Let's make<br>something.</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-intro">
+            <h3>Have a question or a project in mind?</h3>
+            <p>
+              Send us a message and tell us what you're working on. 
+              Whether you need a custom print, a prototype, a replacement part,
+              or simply want to ask something, we're happy to help.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-detail">
+                <span>Email</span>
+                <a href="mailto:post@newformlab.no">post@newformlab.no</a>
+              </div>
+              <div class="contact-detail">
+                <span>Custom printing</span>
+                <a href="#quote">Use the project request form →</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h3>Contact New Form Lab</h3>
+
+            <div class="contact-fields">
+              <div>
+                <label for="contactName">Name</label>
+                <input id="contactName" name="name" type="text" placeholder="Your name" required>
+              </div>
+
+              <div>
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="email" type="email" placeholder="you@example.com" required>
+              </div>
+
+              <div class="full">
+                <label for="contactSubject">Subject</label>
+                <input id="contactSubject" name="subject" type="text" placeholder="What can we help with?" required>
+              </div>
+
+              <div class="full">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" placeholder="Write your message here..." required></textarea>
+              </div>
+            </div>
+
+            <button class="btn dark" type="submit">Send message</button>
+            <div class="contact-note">
+              This opens your email client with the message prepared and addressed to post@newformlab.no.
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -631,6 +811,23 @@
       const body = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\nMaterial: ${material}\n\nProject:\n${message}\n\nFile: ${fileInput.files.length ? fileInput.files[0].name : 'No file selected'}`
       );
+      window.location.href = `mailto:post@newformlab.no?subject=${subject}&body=${body}`;
+    });
+
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const subjectText = document.getElementById('contactSubject').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+
+      const subject = encodeURIComponent(`New Form Lab — ${subjectText}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      );
+
       window.location.href = `mailto:post@newformlab.no?subject=${subject}&body=${body}`;
     });
 
